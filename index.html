@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bill Splitter record</title>
+<title>Bill Splitter report</title>
 <style>
 body{margin:0;background:#1a1a1a;color:#f5ecd7;font-family:-apple-system,Helvetica,sans-serif}
 .card{max-width:640px;margin:24px auto;padding:24px;background:#262626;border-radius:14px}
@@ -22,9 +22,9 @@ label{display:block;text-align:center;font-weight:600}
 <button type="button" id="pwGo" class="go">Open</button>
 <div class="err" id="pinErr" style="display:none">That password isn't right. Please check it with the organiser and try again.</div>
 </div>
-<div class="warn" id="w" style="display:none">To keep this record, take a screenshot now (press the side button and volume up together). For your privacy, it is not saved and will disappear if you refresh or leave this page.</div>
-<pre id="r">No record to show. For privacy, records are not saved. If you need it again, please scan the QR code again.</pre>
-<p class="note">This record is read only from the link on your phone. Nothing is sent or stored online, and it is removed from your browser history straight away.</p>
+<div class="warn" id="w" style="display:none">To keep this report, take a screenshot now (press the side button and volume up together). For your privacy, it is not saved and will disappear if you refresh or leave this page.</div>
+<pre id="r">No report to show. For privacy, reports are not saved. If you need it again, please scan the QR code again.</pre>
+<p class="note">This report is contained in the QR code itself. Nothing is sent or stored online, and it is removed from your browser history straight away.</p>
 </div><script>
 function bytes(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';
  var b=atob(h),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
