@@ -55,7 +55,6 @@
 <body>
 <div class="wrap">
   <h1>Bill Splitter</h1>
-  <div class="sub">Add your details</div>
 
   <div id="pinBox" style="display:none">
     <label style="text-align:center">Please enter the password here.</label>
@@ -84,7 +83,7 @@
 
     <label for="name">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
-    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s name, please add a letter to make your name unique.</div>
+    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your name is the same as another payer’s name, please add a letter to make it unique.</div>
     <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter to make your name unique.</div>
 
     <label>Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
@@ -131,7 +130,7 @@
       <div id="detailsHint" style="margin:10px 0; font-size:16px; line-height:1.45;"></div>   <!-- same size and colour as the instructions below -->
       <!-- Special food and drink items, explained just above the boxes they're entered in -->
       <div class="instr">
-      <p id="instrFood" style="display:none">Please enter the amount and description of any extra or different food, and whether it should be added to an equal share of the food bill or replace it. For example, if someone was the only person having a dessert, the cost should be added to an equal share of the food bill. If they had a starter in place of a main, the amount should replace an equal share of the food bill.</p>
+      <p id="instrFood" style="display:none"><span class="tickLead"></span>Enter the cost and description of any extra or different food and whether it should be added to an equal share of the food bill or replace it. Eg, if someone was the only person having a dessert, the cost should be added to an equal share of the food bill. If they had a starter in place of a main, the amount should replace an equal share of the food bill.</p>
       <p id="instrDrink" style="display:none"></p>
       </div>
     </div>
@@ -144,8 +143,8 @@
   <div id="result" class="msg" style="display:none"></div>
 
   <div class="note">
-    Your details are encrypted so that only the organiser's app can read them, and the encrypted copy is deleted within 1 hour.
-    <a href="privacy.html">Privacy policy</a>
+    Your details are encrypted so only the organiser's app can read them. The encrypted copy is deleted within 1 hour.
+    <a href="privacy.html">Privacy Policy</a>
   </div>
 </div>
 
@@ -241,7 +240,7 @@ function itemsBlock(kind, n) {
   const eg = kind === "food" ? "eg Starter" : "eg Cocktail";
   return '<div class="items ' + kind + '" data-eg="' + eg + '">' +
     '<div class="itemsTitle">' + title + '</div>' +
-    '<div class="hint">' + (kind === "food" ? "Only for something different from the rest of the table, such as an extra course or a more expensive dish." : "Only for something different from the rest of the table, such as cocktails or a bottle of wine.") + '</div>' +
+    '<div class="hint">' + (kind === "food" ? "Only for something different from the rest of the table, such as an extra course." : "Only for something different from the rest of the table, such as cocktails or a bottle of wine.") + '</div>' +
     '<div class="rows"></div>' +
     '<div class="choice" style="display:none">' +   // Add or Replace, shown once an amount is typed
       '<label class="tick" style="display:none"><input type="radio" name="' + kind + n + '" value="avg" checked> ' +
@@ -422,8 +421,11 @@ function setup() {
   document.querySelectorAll('input[name="payer"]').forEach(r => r.addEventListener("change", layout));
   // What each person's card asks, to match the approach
   // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain extra or different items
-  HINT_GROUP = DRINKS >= 1 ? "Please tick “Had drinks?” for each person who had drinks." : "";
-  HINT_ME = DRINKS >= 1 ? "Please tick “Had drinks?” if you had drinks." : "";
+  // "Tick “Had drinks?” as appropriate." starts the food paragraph when it is shown; otherwise it stands on its own line
+  const TICK = DRINKS >= 1 ? "Tick “Had drinks?” as appropriate. " : "";
+  const foodShown = document.getElementById("instrFood").style.display === "block";
+  document.querySelector("#instrFood .tickLead").textContent = foodShown ? TICK : "";
+  HINT_GROUP = HINT_ME = foodShown ? "" : TICK.trim();
   document.getElementById("detailsHint").textContent = HINT_GROUP;
   document.getElementById("detailsTitle").style.display = "none";   // shown once they answer Yes
   // The leader is person 1, then the first empty name line
