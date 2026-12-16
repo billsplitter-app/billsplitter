@@ -119,7 +119,7 @@
       <p>Accurate entries help the organiser.</p>
     </div>
     <h2>Who are you paying for?</h2>
-    <div class="hint">As the payer you are at the top of the list. Add the first name of each other person you are paying for. A new line appears as you fill each one. To remove someone, clear their name.</div>
+    <div class="hint">Add the first name of anyone else you are paying for.</div>
     <div id="names">
       <div class="nameRow"><span class="num">1.</span><div class="me" id="meName">You</div></div>
     </div>
@@ -143,8 +143,8 @@
   <div id="result" class="msg" style="display:none"></div>
 
   <div class="note">
-    Your details are encrypted so only the organiser's app can read them. The encrypted copy is deleted within 1 hour.
-    <a href="privacy.html">Privacy Policy</a>
+    Your details are encrypted so that only the organiser's app can read them.
+    <a href="privacy.html">Privacy policy</a>
   </div>
 </div>
 
@@ -421,8 +421,8 @@ function setup() {
   document.querySelectorAll('input[name="payer"]').forEach(r => r.addEventListener("change", layout));
   // What each person's card asks, to match the approach
   // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain extra or different items
-  // "Tick “Had drinks?” as appropriate." starts the food paragraph when it is shown; otherwise it stands on its own line
-  const TICK = DRINKS >= 1 ? "Tick “Had drinks?” as appropriate. " : "";
+  // "Tick “Had drinks?” if appropriate." starts the food paragraph when it is shown; otherwise it stands on its own line
+  const TICK = DRINKS >= 1 ? "Tick “Had drinks?” if appropriate. " : "";
   const foodShown = document.getElementById("instrFood").style.display === "block";
   document.querySelector("#instrFood .tickLead").textContent = foodShown ? TICK : "";
   HINT_GROUP = HINT_ME = foodShown ? "" : TICK.trim();
