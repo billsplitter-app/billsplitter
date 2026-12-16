@@ -97,7 +97,7 @@
     </div>
 
     <div id="receiveBox" style="display:none">   <!-- shown once Yes or No is answered -->
-    <label>Would you like to receive your <span class="grp">group </span>report by email or SMS (or both)?</label>   <!-- "group" only for a group payer; "invoice" only for payers -->
+    <label><span class="asPayer">As the payer, would</span><span class="notPayer">Would</span> you like to receive your <span class="grp">group </span>report by email or SMS (or both)?</label>   <!-- "group" only for a group payer; "invoice" only for payers -->
     <label class="tick"><input id="byEmail" type="checkbox"> By email</label>
     <label class="tick"><input id="bySms" type="checkbox"> By SMS</label>
     <label class="tick"><input id="byQr" type="checkbox"> <span>Neither, I wish to receive my <span class="grp">group </span>report via a QR code on the organiser's phone</span></label>   <!-- the words in one span, so the tick row keeps them as one paragraph -->
@@ -330,6 +330,9 @@ function sync() {
   });
   // "your group invoice" and "my group report" only for a group payer; someone being paid for gets no invoice
   document.querySelectorAll(".grp").forEach(s => s.style.display = isGroup() ? "inline" : "none");
+  // Payers are asked "As the payer, would you like…"; someone being paid for just "Would you like…"
+  document.querySelectorAll(".asPayer").forEach(s => s.style.display = isPayer() ? "inline" : "none");
+  document.querySelectorAll(".notPayer").forEach(s => s.style.display = isPayer() ? "none" : "inline");
   document.querySelectorAll(".pays").forEach(s => s.style.display = isPaidFor() ? "none" : "inline");
 }
 
@@ -409,6 +412,7 @@ function setup() {
     show("payBox", others === "yes");
     const receive = document.getElementById("receiveBox");
     show("receiveBox", paid || others !== "");
+    receive.style.marginTop = others === "yes" ? "34px" : "";   // an extra line of space after the list of names, so the question is clearly the payer's own
     if (others === "yes") document.getElementById("payBox").after(receive);
     else document.getElementById("leaderBox").after(receive);   // straight after the question (the payer's name box shows only for No)
     show("checkNote", others === "yes");   // only payers enter group members
