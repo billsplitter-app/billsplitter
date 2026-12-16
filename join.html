@@ -130,7 +130,7 @@
       <div id="detailsHint" style="margin:10px 0; font-size:16px; line-height:1.45;"></div>   <!-- same size and colour as the instructions below -->
       <!-- Special food and drink items, explained just above the boxes they're entered in -->
       <div class="instr">
-      <p id="instrFood" style="display:none"><span class="tickLead"></span>Enter the cost and description of any extra or different food and whether it should be added to an equal share of the food bill or replace it. Eg, if someone was the only person having a dessert, the cost should be added to an equal share of the food bill. If they had a starter in place of a main, the amount should replace an equal share of the food bill.</p>
+      <p id="instrFood" style="display:none"><span class="tickLead"></span>Enter the cost and description of any extra or different food and whether it should be added to the average food bill or replace it. Eg, if someone was the only person having a dessert, the cost should be added to the average food bill. If they had a starter in place of a main, the amount should replace the average food bill.</p>
       <p id="instrDrink" style="display:none"></p>
       </div>
     </div>
@@ -244,11 +244,11 @@ function itemsBlock(kind, n) {
     '<div class="rows"></div>' +
     '<div class="choice" style="display:none">' +   // Add or Replace, shown once an amount is typed
       '<label class="tick" style="display:none"><input type="radio" name="' + kind + n + '" value="avg" checked> ' +
-        (kind === "food" ? "Pay an equal share of the food bill only?" : "Pay an equal share of the drinks bill only?") + '</label>' +
+        (kind === "food" ? "Pay the average food bill only?" : "Pay the average drinks bill only?") + '</label>' +
       '<label class="tick"><input type="radio" name="' + kind + n + '" value="add"> ' +
-        (kind === "food" ? "Pay an equal share of the food bill, plus your extra food?&nbsp;&nbsp;&nbsp;... OR" : "Pay an equal share of the drinks bill, plus your extra drinks?&nbsp;&nbsp;&nbsp;... OR") + '</label>' +
+        (kind === "food" ? "Pay the average food bill, plus your extra food?&nbsp;&nbsp;&nbsp;... OR" : "Pay the average drinks bill, plus your extra drinks?&nbsp;&nbsp;&nbsp;... OR") + '</label>' +
       '<label class="tick"><input type="radio" name="' + kind + n + '" value="replace"> ' +
-        (kind === "food" ? "Pay only for your own food, instead of an equal share of the food bill?" : "Pay only for your own drinks, instead of an equal share of the drinks bill?") + '</label>' +
+        (kind === "food" ? "Pay only for your own food, instead of the average food bill?" : "Pay only for your own drinks, instead of the average drinks bill?") + '</label>' +
     '</div>' +
     '</div>';
 }
@@ -378,7 +378,7 @@ function setup() {
   if (FOOD || DRINKS === 2) {   // both paragraphs whenever special food or special drink items are asked for (drinks only if tracked)
     document.getElementById("instrFood").style.display = "block";
     const p = document.getElementById("instrDrink");
-    p.textContent = "Similarly, extra or different drinks can either replace an equal share of the drinks bill, or be added to it, as seems fair.";
+    p.textContent = "Similarly, extra or different drinks can either replace the average drinks bill, or be added to it, as seems fair.";
     if (DRINKS >= 1) p.style.display = "block";   // left out when drinks aren't tracked at all
   }
   history.replaceState(null, "", location.pathname);
