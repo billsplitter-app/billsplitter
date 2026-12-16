@@ -85,7 +85,7 @@
     <label for="name">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
     <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s name, please add another letter to make your name unique.</div>
-    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter or character to make your name unique.</div>
+    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter to make your name unique.</div>
 
     <label>Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
     <label class="tick"><input type="radio" name="payer" value="self"> Yes, I'm paying for myself only</label>
@@ -422,13 +422,9 @@ function setup() {
   }
   document.querySelectorAll('input[name="payer"]').forEach(r => r.addEventListener("change", layout));
   // What each person's card asks, to match the approach
-  const asks = [], mine = [];
-  if (DRINKS >= 1) { asks.push("tick each person who had drinks"); mine.push("tick “Had drinks?” if you had drinks"); }
-  if (FOOD && DRINKS === 2) { asks.push("add any extra or different food or drink items each person had"); mine.push("add any extra or different food or drink items you had"); }
-  else if (FOOD) { asks.push("add any extra or different food items each person had"); }
-  else if (DRINKS === 2) { asks.push("add any extra or different drink items for anyone who had drinks"); mine.push("add any extra or different drink items you had"); }
-  HINT_GROUP = "Please " + asks.join(", and ") + ".";
-  HINT_ME = mine.length ? "Please " + mine.join(", and ") + "." : "";
+  // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain extra or different items
+  HINT_GROUP = DRINKS >= 1 ? "Please tick “Had drinks?” for each person who had drinks." : "";
+  HINT_ME = DRINKS >= 1 ? "Please tick “Had drinks?” if you had drinks." : "";
   document.getElementById("detailsHint").textContent = HINT_GROUP;
   document.getElementById("detailsTitle").style.display = "none";   // shown once they answer Yes
   // The leader is person 1, then the first empty name line
