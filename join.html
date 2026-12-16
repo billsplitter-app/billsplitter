@@ -378,7 +378,7 @@ function setup() {
   if (FOOD || DRINKS === 2) {   // both paragraphs whenever special food or special drink items are asked for (drinks only if tracked)
     document.getElementById("instrFood").style.display = "block";
     const p = document.getElementById("instrDrink");
-    p.textContent = "Similarly, extra or different drinks can either replace the average drinks bill, or be added to it, as seems fair.";
+    p.textContent = "Similarly, special drinks can either replace the average drinks bill, or be added to it, as seems fair.";
     if (DRINKS >= 1) p.style.display = "block";   // left out when drinks aren't tracked at all
   }
   history.replaceState(null, "", location.pathname);
