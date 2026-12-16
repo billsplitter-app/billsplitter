@@ -116,7 +116,6 @@
     <!-- The group leader's instructions (shown after Yes); the drinker sentence and the food and drink paragraphs follow the organiser's approach -->
     <div class="instr" style="margin-top:30px">
       <p>Enter the first names of each person you will be paying for.<span id="instrTick" style="display:none"> Tick “Had drinks?” if appropriate.</span></p>
-      <p>Accurate entries help the organiser.</p>
     </div>
     <h2>Who are you paying for?</h2>
     <div class="hint">Add the first name of anyone you are paying for.</div>
@@ -218,7 +217,7 @@ function passwordBox(onDone) {
 let FOOD = false;    // Detailed food: special food items
 let DRINKS = 0;      // 0 none, 1 Drinker ticks, 2 ticks and special drink items
 let ASKS = false;    // any questions for each person at all
-let HINT_GROUP = "", HINT_ME = "";   // what the details cards ask, for a group or for one person
+let HINT_GROUP = "", HINT_ME = "", LEAD_ME = "";   // what the details cards ask, for a group or for one person
 
 // Each person: their name box (none for the leader) and their details card
 const entries = [];
@@ -416,6 +415,7 @@ function setup() {
     show("detailsTitle", ASKS && others !== "");   // members don't fill in anyone's details
     document.querySelector("#detailsTitle h2").textContent = others === "no" ? "Your details" : "Each person's details";
     document.getElementById("detailsHint").textContent = others === "no" ? HINT_ME : HINT_GROUP;
+    document.querySelector("#instrFood .tickLead").textContent = others === "no" ? LEAD_ME : "";
     sync();
   }
   document.querySelectorAll('input[name="payer"]').forEach(r => r.addEventListener("change", layout));
@@ -424,8 +424,10 @@ function setup() {
   // "Tick “Had drinks?” if appropriate." starts the food paragraph when it is shown; otherwise it stands on its own line
   const TICK = DRINKS >= 1 ? "Tick “Had drinks?” if appropriate. " : "";
   const foodShown = document.getElementById("instrFood").style.display === "block";
-  document.querySelector("#instrFood .tickLead").textContent = foodShown ? TICK : "";
-  HINT_GROUP = HINT_ME = foodShown ? "" : TICK.trim();
+  // Group payers already see it in their instructions above, so only someone paying for themselves gets it here
+  LEAD_ME = foodShown ? TICK : "";
+  HINT_GROUP = "";
+  HINT_ME = foodShown ? "" : TICK.trim();
   document.getElementById("detailsHint").textContent = HINT_GROUP;
   document.getElementById("detailsTitle").style.display = "none";   // shown once they answer Yes
   // The leader is person 1, then the first empty name line
