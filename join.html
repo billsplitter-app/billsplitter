@@ -84,7 +84,7 @@
 
     <label for="name">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
-    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s name, please add another letter to make your name unique.</div>
+    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s name, please add a letter to make your name unique.</div>
     <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter to make your name unique.</div>
 
     <label>Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
@@ -99,7 +99,6 @@
 
     <div id="receiveBox" style="display:none">   <!-- shown once Yes or No is answered -->
     <label>Would you like to receive your <span class="grp">group </span>report by email or SMS (or both)?</label>   <!-- "group" only for a group payer; "invoice" only for payers -->
-    <div class="hint">If you do not want the organiser to have your email or phone number, the results are available in a QR code on the organiser's phone.</div>
     <label class="tick"><input id="byEmail" type="checkbox"> By email</label>
     <label class="tick"><input id="bySms" type="checkbox"> By SMS</label>
     <label class="tick"><input id="byQr" type="checkbox"> <span>Neither, I wish to receive my <span class="grp">group </span>report via a QR code on the organiser's phone</span></label>   <!-- the words in one span, so the tick row keeps them as one paragraph -->
