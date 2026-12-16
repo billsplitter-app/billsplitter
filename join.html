@@ -236,7 +236,7 @@ function isGroup() { return othersAnswer() === "yes"; }   // a payer sending mor
 // The same questions as the app: Add or Replace, then amount and description lines
 function itemsBlock(kind, n) {
   const bill = kind === "food" ? "food" : "drinks";
-  const title = kind === "food" ? "Extra or different food (optional)" : "Extra or different drinks (optional)";
+  const title = kind === "food" ? "Any special food (optional)" : "Any special drinks (optional)";
   const eg = kind === "food" ? "eg Starter" : "eg Cocktail";
   return '<div class="items ' + kind + '" data-eg="' + eg + '">' +
     '<div class="itemsTitle">' + title + '</div>' +
@@ -246,7 +246,7 @@ function itemsBlock(kind, n) {
       '<label class="tick" style="display:none"><input type="radio" name="' + kind + n + '" value="avg" checked> ' +
         (kind === "food" ? "Pay the average food bill only?" : "Pay the average drinks bill only?") + '</label>' +
       '<label class="tick"><input type="radio" name="' + kind + n + '" value="add"> ' +
-        (kind === "food" ? "Pay the average food bill, plus your extra food?&nbsp;&nbsp;&nbsp;... OR" : "Pay the average drinks bill, plus your extra drinks?&nbsp;&nbsp;&nbsp;... OR") + '</label>' +
+        (kind === "food" ? "Pay the average food bill, plus your special food?&nbsp;&nbsp;&nbsp;... OR" : "Pay the average drinks bill, plus your special drinks?&nbsp;&nbsp;&nbsp;... OR") + '</label>' +
       '<label class="tick"><input type="radio" name="' + kind + n + '" value="replace"> ' +
         (kind === "food" ? "Pay only for your own food, instead of the average food bill?" : "Pay only for your own drinks, instead of the average drinks bill?") + '</label>' +
     '</div>' +
@@ -420,7 +420,7 @@ function setup() {
   }
   document.querySelectorAll('input[name="payer"]').forEach(r => r.addEventListener("change", layout));
   // What each person's card asks, to match the approach
-  // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain extra or different items
+  // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain special items
   // "Tick “Had drinks?” if appropriate." starts the food paragraph when it is shown; otherwise it stands on its own line
   const TICK = DRINKS >= 1 ? "Tick “Had drinks?” if appropriate. " : "";
   const foodShown = document.getElementById("instrFood").style.display === "block";
