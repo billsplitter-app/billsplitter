@@ -84,8 +84,8 @@
 
     <label for="name">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
-    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s name, please add another letter or character to make your name unique.</div>
-    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter or character to make your name unique.</div>
+    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s name, please add another letter to make your name unique.</div>
+    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter to make your name unique.</div>
 
     <label>Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
     <label class="tick"><input type="radio" name="payer" value="self"> Yes, I'm paying for myself only</label>
@@ -99,7 +99,7 @@
 
     <div id="receiveBox" style="display:none">   <!-- shown once Yes or No is answered -->
     <label>Would you like to receive your <span class="grp">group </span>report by email or SMS (or both)?</label>   <!-- "group" only for a group payer; "invoice" only for payers -->
-    <div class="hint">If you do not want the organiser to have your email or phone number, the results are available in a QR code on the organiser's phone, which you can scan without providing personal details.</div>
+    <div class="hint">If you do not want the organiser to have your email or phone number, the results are available in a QR code on the organiser's phone.</div>
     <label class="tick"><input id="byEmail" type="checkbox"> By email</label>
     <label class="tick"><input id="bySms" type="checkbox"> By SMS</label>
     <label class="tick"><input id="byQr" type="checkbox"> <span>Neither, I wish to receive my <span class="grp">group </span>report via a QR code on the organiser's phone</span></label>   <!-- the words in one span, so the tick row keeps them as one paragraph -->
@@ -129,7 +129,7 @@
 
     <div id="detailsTitle">
       <h2>Each person's details</h2>
-      <div class="hint" id="detailsHint"></div>
+      <div id="detailsHint" style="margin:10px 0; font-size:16px; line-height:1.45;"></div>   <!-- same size and colour as the instructions below -->
       <!-- Special food and drink items, explained just above the boxes they're entered in -->
       <div class="instr">
       <p id="instrFood" style="display:none">Please enter the amount and description of any extra or different food, and whether it should be added to an equal share of the food bill or replace it. For example, if someone was the only person having a dessert, the cost should be added to an equal share of the food bill. If they had a starter in place of a main, the amount should replace an equal share of the food bill.</p>
@@ -145,8 +145,7 @@
   <div id="result" class="msg" style="display:none"></div>
 
   <div class="note">
-    Your details are encrypted before they are sent, so only the organiser's app can read them. Even someone with a photo of the QR code can't unlock them.
-    The encrypted copy is deleted automatically within 1 hour.
+    Your details are encrypted so that only the organiser's app can read them, and the encrypted copy is deleted within 1 hour.
     <a href="privacy.html">Privacy policy</a>
   </div>
 </div>
@@ -423,13 +422,9 @@ function setup() {
   }
   document.querySelectorAll('input[name="payer"]').forEach(r => r.addEventListener("change", layout));
   // What each person's card asks, to match the approach
-  const asks = [], mine = [];
-  if (DRINKS >= 1) { asks.push("tick each person who had drinks"); mine.push("tick Had drinks if you had drinks"); }
-  if (FOOD && DRINKS === 2) { asks.push("add any extra or different food or drink items each person had"); mine.push("add any extra or different food or drink items you had"); }
-  else if (FOOD) { asks.push("add any extra or different food items each person had"); mine.push("add any extra or different food items you had"); }
-  else if (DRINKS === 2) { asks.push("add any extra or different drink items each drinker had"); mine.push("add any extra or different drink items you had"); }
-  HINT_GROUP = "Please " + asks.join(", and ") + ".";
-  HINT_ME = "Please " + mine.join(", and ") + ".";
+  // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain extra or different items
+  HINT_GROUP = DRINKS >= 1 ? "Please tick “Had drinks?” for each person who had drinks." : "";
+  HINT_ME = DRINKS >= 1 ? "Please tick “Had drinks?” if you had drinks." : "";
   document.getElementById("detailsHint").textContent = HINT_GROUP;
   document.getElementById("detailsTitle").style.display = "none";   // shown once they answer Yes
   // The leader is person 1, then the first empty name line
