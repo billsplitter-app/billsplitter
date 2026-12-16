@@ -444,10 +444,11 @@ function setup() {
   const s = window.speechSynthesis;
   btn.addEventListener("click", () => {
     if (s.speaking) { s.cancel(); btn.textContent = "🔊"; return; }
-    const parts = ["Instructions."].concat(Array.from(document.querySelectorAll(".instr p"))
-      .filter(p => p.offsetParent !== null).map(p => p.innerText));   // innerText leaves out the hidden drinker sentence
+    const parts = Array.from(document.querySelectorAll(".instr p"))
+      .filter(p => p.offsetParent !== null).map(p => p.innerText);   // innerText leaves out the hidden drinker sentence
     const voices = s.getVoices();
     const voice = voices.find(v => v.lang === "en-AU") || voices.find(v => v.lang.startsWith("en"));   // Australian first
+    if (!parts.length) return;   // nothing showing to read
     parts.forEach((text, i) => {
       const u = new SpeechSynthesisUtterance(text);
       if (voice) u.voice = voice;
