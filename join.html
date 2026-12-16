@@ -427,7 +427,7 @@ function setup() {
   if (DRINKS >= 1) { asks.push("tick each person who had drinks"); mine.push("tick Had drinks if you had drinks"); }
   if (FOOD && DRINKS === 2) { asks.push("add any extra or different food or drink items each person had"); mine.push("add any extra or different food or drink items you had"); }
   else if (FOOD) { asks.push("add any extra or different food items each person had"); mine.push("add any extra or different food items you had"); }
-  else if (DRINKS === 2) { asks.push("add any extra or different drink items each drinker had"); mine.push("add any extra or different drink items you had"); }
+  else if (DRINKS === 2) { asks.push("add any extra or different drink items for anyone who had drinks"); mine.push("add any extra or different drink items you had"); }
   HINT_GROUP = "Please " + asks.join(", and ") + ".";
   HINT_ME = "Please " + mine.join(", and ") + ".";
   document.getElementById("detailsHint").textContent = HINT_GROUP;
