@@ -83,8 +83,8 @@
 
     <label for="name">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
-    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your name is the same as another payer’s name, please add a letter to make it unique.</div>
-    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add another letter to make your name unique.</div>
+    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s, please add the initial of your surname.</div>
+    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add the initial of your surname.</div>
 
     <label>Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
     <label class="tick"><input type="radio" name="payer" value="self"> Yes, I'm paying for myself only</label>
@@ -532,7 +532,7 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
     const seenNames = new Set();
     for (const p of people) {
       const key = p.name.toLowerCase();
-      if (seenNames.has(key)) throw new Error("Two people have the same name (" + p.name + "). Please add a letter to one of them, eg " + p.name + " B.");
+      if (seenNames.has(key)) throw new Error("Two people have the same name (" + p.name + "). Please add a surname initial to one of them, eg " + p.name + " B.");
       seenNames.add(key);
     }
     const details = {
