@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join the bill – Bill Splitter</title>
+<title data-i18n="6-T28">Join the bill – Bill Splitter</title>
+<script src="i18n.js"></script>
 <style>
   body { margin:0; font-family:-apple-system,Helvetica,Arial,sans-serif; background:#1a1410; color:#f3e6c8; }
   .wrap { max-width:480px; margin:0 auto; padding:28px 20px 60px; }
@@ -50,24 +51,27 @@
   .pw { display:block; width:100%; max-width:300px; margin:14px auto 0; box-sizing:border-box; padding:13px; font-size:22px; text-align:center;
     border-radius:10px; border:1px solid #8a6d35; background:#fffbe8; color:#222; }
   .pw::placeholder { color:#999; font-size:17px; }
+  .langBar { text-align:right; }
+  .langBar select { background:transparent; color:#c9b48a; border:1px solid #5c4724; border-radius:8px; padding:4px 6px; font-size:14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="langBar"><select id="langMenu" aria-label="Language" data-i18n-aria="8-B1"></select></div>
   <h1>Bill Splitter</h1>
 
   <div id="pinBox" style="display:none">
-    <label style="text-align:center">Please enter the password here.</label>
-    <input id="pw" class="pw" type="password" maxlength="8" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password">
-    <button type="button" id="pwGo">Open</button>
-    <div id="pinErr" class="msg err" style="display:none">That password isn't right. Please check it with the organiser and try again.</div>
+    <label style="text-align:center" data-i18n="6-T1">Please enter the password here.</label>
+    <input id="pw" class="pw" type="password" maxlength="8" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password" data-i18n-ph="6-F1" data-i18n-aria="6-F1">
+    <button type="button" id="pwGo" data-i18n="6-B1">Open</button>
+    <div id="pinErr" class="msg err" style="display:none" data-i18n="6-T2a">That password isn't right. Please check it with the organiser and try again.</div>
   </div>
 
-  <div id="bad" class="msg err" style="display:none">
+  <div id="bad" class="msg err" style="display:none" data-i18n="6-T2b">
     This link is incomplete or has expired. Please ask the organiser to show the QR code again.
   </div>
 
-  <div id="old" class="msg err" style="display:none">
+  <div id="old" class="msg err" style="display:none" data-i18n="6-T2c">
     This QR code has expired. Please ask the organiser to show the new one.
   </div>
 
@@ -75,38 +79,38 @@
     <!-- Instructions for everyone; the group leader's own instructions are under Who you are paying for -->
     <div class="instr">
       <div class="instrHead">
-        <h2>Instructions</h2>
-        <button type="button" id="speak" class="speak" aria-label="Read the instructions aloud">🔊</button>
+        <h2 data-i18n="6-H2">Instructions</h2>
+        <button type="button" id="speak" class="speak" aria-label="Read the instructions aloud" data-i18n-aria="6-B4">🔊</button>
       </div>
-      <p>Please type your first name in the box below.</p>
+      <p data-i18n="6-T3">Please type your first name in the box below.</p>
     </div>
 
-    <label for="name">Your first name</label>
+    <label for="name" data-i18n="6-T4">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
-    <div id="nameHint" class="hint" style="margin-top:8px; display:none">If your first name is the same as another payer’s, please add the initial of your surname.</div>
-    <div id="memberHint" class="hint" style="margin-top:8px; display:none">If someone else in your group has the same first name as you, please add the initial of your surname.</div>
+    <div id="nameHint" class="hint" style="margin-top:8px; display:none" data-i18n="6-T5">If your first name is the same as another payer’s, please add the initial of your surname.</div>
+    <div id="memberHint" class="hint" style="margin-top:8px; display:none" data-i18n="6-T6">If someone else in your group has the same first name as you, please add the initial of your surname.</div>
 
-    <label>Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
-    <label class="tick"><input type="radio" name="payer" value="self"> Yes, I'm paying for myself only</label>
-    <label class="tick"><input type="radio" name="payer" value="group"> Yes, I'm paying for myself and others</label>
-    <label class="tick"><input type="radio" name="payer" value="no"> No, someone else is paying for me</label>
+    <label data-i18n="6-T7">Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
+    <label class="tick"><input type="radio" name="payer" value="self"> <span data-i18n="6-C1">Yes, I'm paying for myself only</span></label>
+    <label class="tick"><input type="radio" name="payer" value="group"> <span data-i18n="6-C2">Yes, I'm paying for myself and others</span></label>
+    <label class="tick"><input type="radio" name="payer" value="no"> <span data-i18n="6-C3">No, someone else is paying for me</span></label>
     <div id="leaderBox" style="display:none">
-      <label for="leader">What is the first name of the person paying for you?</label>
+      <label for="leader" data-i18n="6-T8">What is the first name of the person paying for you?</label>
       <input id="leader" type="text" maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false">
-      <div class="hint" style="margin-top:8px;color:#ffb347">⚠️ Please check the first name of the person paying for you carefully. It must be spelt exactly as they entered it (though capitals don't matter), or you won't be added to their group.</div>
+      <div class="hint" style="margin-top:8px;color:#ffb347">⚠️ <span data-i18n="6-T9">Please check the first name of the person paying for you carefully. It must be spelt exactly as they entered it (though capitals don't matter), or you won't be added to their group.</span></div>
     </div>
 
     <div id="receiveBox" style="display:none">   <!-- shown once Yes or No is answered -->
-    <label><span class="asPayer">As the payer, would</span><span class="notPayer">Would</span> you like to receive your <span class="grp">group </span>report by email or SMS (or both)?</label>   <!-- "group" only for a group payer; "invoice" only for payers -->
-    <label class="tick"><input id="byEmail" type="checkbox"> By email</label>
-    <label class="tick"><input id="bySms" type="checkbox"> By SMS</label>
-    <label class="tick"><input id="byQr" type="checkbox"> <span>Neither, I wish to receive my <span class="grp">group </span>report via a QR code on the organiser's phone</span></label>   <!-- the words in one span, so the tick row keeps them as one paragraph -->
+    <label id="receiveQ"></label>   <!-- 6-T10a group payer, 6-T10b payer for themselves, 6-T10c someone being paid for -->
+    <label class="tick"><input id="byEmail" type="checkbox"> <span data-i18n="6-C4">By email</span></label>
+    <label class="tick"><input id="bySms" type="checkbox"> <span data-i18n="6-C5">By SMS</span></label>
+    <label class="tick"><input id="byQr" type="checkbox"> <span id="byQrText"></span></label>   <!-- 6-C6a group payer, 6-C6b everyone else -->
     <div id="emailBox" style="display:none">
-      <label for="email">Your email address</label>
+      <label for="email" data-i18n="6-T12">Your email address</label>
       <input id="email" name="email" type="email" autocomplete="email" maxlength="100">
     </div>
     <div id="smsBox" style="display:none">
-      <label for="mobile">Your mobile number</label>
+      <label for="mobile" data-i18n="6-T13">Your mobile number</label>
       <input id="mobile" name="mobile" type="tel" autocomplete="tel" maxlength="30">
     </div>
     </div>
@@ -115,39 +119,44 @@
     <div id="payBox" style="display:none">
     <!-- The group leader's instructions (shown after Yes); the drinker sentence and the food and drink paragraphs follow the organiser's approach -->
     <div class="instr" style="margin-top:30px">
-      <p>Enter the first names of each person you will be paying for.<span id="instrTick" style="display:none"> Tick “Had drinks?” if appropriate.</span></p>
+      <p><span data-i18n="6-T14">Enter the first names of each person you will be paying for.</span><span id="instrTick" style="display:none"> <span data-i18n="6-T25">Tick “Had drinks?” if appropriate.</span></span></p>
     </div>
-    <h2>Who are you paying for?</h2>
-    <div class="hint">Add the first name of anyone you are paying for.</div>
+    <h2 data-i18n="6-H3">Who are you paying for?</h2>
+    <div class="hint" data-i18n="6-T15">Add the first name of anyone you are paying for.</div>
     <div id="names">
       <div class="nameRow"><span class="num">1.</span><div class="me" id="meName">You</div></div>
     </div>
     </div>
 
     <div id="detailsTitle">
-      <h2>Each person's details</h2>
+      <h2 data-i18n="6-H4a">Each person's details</h2>
       <div id="detailsHint" style="margin:10px 0; font-size:16px; line-height:1.45;"></div>   <!-- same size and colour as the instructions below -->
       <!-- Special food and drink items, explained just above the boxes they're entered in -->
       <div class="instr">
-      <p id="instrFood" style="display:none"><span class="tickLead"></span>Enter the cost and description of any special food and whether it should be added to the average food bill or replace it. Eg, if someone was the only person having a dessert, the cost should be added to the average food bill. If they had a starter in place of a main, the amount should replace the average food bill.</p>
+      <p id="instrFood" style="display:none"><span class="tickLead"></span><span data-i18n="6-T17">Enter the cost and description of any special food and whether it should be added to the average food bill or replace it. Eg, if someone was the only person having a dessert, the cost should be added to the average food bill. If they had a starter in place of a main, the amount should replace the average food bill.</span></p>
       <p id="instrDrink" style="display:none"></p>
       </div>
     </div>
     <div id="people"></div>
 
-    <p id="checkNote" style="display:none; margin:24px 0 0; font-size:16px; line-height:1.45">Please check your entries carefully before sending them to the organiser.</p>
-    <button id="send" type="submit">Send to organiser</button>
+    <p id="checkNote" style="display:none; margin:24px 0 0; font-size:16px; line-height:1.45" data-i18n="6-T21">Please check your entries carefully before sending them to the organiser.</p>
+    <button id="send" type="submit" data-i18n="6-B2a">Send to organiser</button>
   </form>
 
   <div id="result" class="msg" style="display:none"></div>
 
   <div class="note">
-    Your details are encrypted so only the organiser's app can read them.
-    <a href="privacy.html">Privacy Policy</a>
+    <span data-i18n="6-T24">Your details are encrypted so only the organiser's app can read them.</span>
+    <a href="privacy.html" id="privacyLink" data-i18n="6-B3">Privacy Policy</a>
   </div>
 </div>
 
 <script>
+// The page's language: a choice made in the menu, then the phone's language, then the organiser's (lang in the link), then English
+const LANG = startLanguage(["saved", "phone", "link"]);
+// Choosing another language reloads the page in it, keeping the invite (after the # sign, never sent to the internet)
+applyLanguage(LANG, () => { history.replaceState(null, "", location.pathname + location.search + "#" + RAW); location.reload(); });
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 const WORKER = "https://invites.billsplitter.link";   // the invite server, on Bill Splitter's own web address
 
 function fromB64url(s) {
@@ -173,7 +182,7 @@ function readInvite(bytes) {
 if (!LOCKED) { try { invite = readInvite(fromB64url(RAW)); } catch (e) { invite = null; } }
 // The QR code's closing time has passed (2 minutes allowed for the phones' clocks differing).
 // Older QR codes without a closing time are let through.
-const OLD = "This QR code has expired. Please ask the organiser to show the new one.";
+const OLD = t("6-T2c");
 function isOld(v) { return !!(v && v.x && Date.now() > v.x * 1000 + 2 * 60 * 1000); }
 // The organiser has started a new outing (or Reset or Clear): this QR code is closed on the server
 function showOld() {
@@ -235,19 +244,19 @@ function isGroup() { return othersAnswer() === "yes"; }   // a payer sending mor
 // The same questions as the app: Add or Replace, then amount and description lines
 function itemsBlock(kind, n) {
   const bill = kind === "food" ? "food" : "drinks";
-  const title = kind === "food" ? "Any special food (optional)" : "Any special drinks (optional)";
-  const eg = kind === "food" ? "eg Starter" : "eg Cocktail";
-  return '<div class="items ' + kind + '" data-eg="' + eg + '">' +
-    '<div class="itemsTitle">' + title + '</div>' +
-    '<div class="hint">' + (kind === "food" ? "Only for something different from the rest of the table, such as an extra course." : "Only for something different from the rest of the table, such as cocktails or a bottle of wine.") + '</div>' +
+  const title = kind === "food" ? t("6-H5") : t("6-H6");
+  const eg = kind === "food" ? t("6-F2") : t("6-F3");
+  return '<div class="items ' + kind + '" data-eg="' + esc(eg) + '">' +
+    '<div class="itemsTitle">' + esc(title) + '</div>' +
+    '<div class="hint">' + (kind === "food" ? t("6-T18") : t("6-T19")) + '</div>' +
     '<div class="rows"></div>' +
     '<div class="choice" style="display:none">' +   // Add or Replace, shown once an amount is typed
       '<label class="tick" style="display:none"><input type="radio" name="' + kind + n + '" value="avg" checked> ' +
-        (kind === "food" ? "Pay the average food bill only?" : "Pay the average drinks bill only?") + '</label>' +
+        esc(kind === "food" ? t("6-C7") : t("6-C11")) + '</label>' +
       '<label class="tick"><input type="radio" name="' + kind + n + '" value="add"> ' +
-        (kind === "food" ? "Pay the average food bill, plus your special food?&nbsp;&nbsp;&nbsp;... OR" : "Pay the average drinks bill, plus your special drinks?&nbsp;&nbsp;&nbsp;... OR") + '</label>' +
+        esc(kind === "food" ? t("6-C8") : t("6-C12")).replace(/   /g, "&nbsp;&nbsp;&nbsp;") + '</label>' +
       '<label class="tick"><input type="radio" name="' + kind + n + '" value="replace"> ' +
-        (kind === "food" ? "Pay only for your own food, instead of the average food bill?" : "Pay only for your own drinks, instead of the average drinks bill?") + '</label>' +
+        esc(kind === "food" ? t("6-C9") : t("6-C13")) + '</label>' +
     '</div>' +
     '</div>';
 }
@@ -260,10 +269,10 @@ function foodEg(block) {
   const adding = block.querySelector('input[value="add"]').checked;
   const drink = block.classList.contains("drink");
   block.querySelectorAll(".row .desc").forEach((d, k) => d.placeholder = drink
-    ? (adding ? "eg cocktail and the usual drinks" : "eg cola only – no beer")
+    ? (adding ? t("6-F6a") : t("6-F6b"))
     : k === 0
-      ? (adding ? "eg starter and main" : "eg starter, no main")
-      : (adding ? "eg dessert and main" : "eg dessert, no main"));
+      ? (adding ? t("6-F5a") : t("6-F5b"))
+      : (adding ? t("6-F5c") : t("6-F5d")));
 }
 
 function addItemRow(block) {
@@ -271,7 +280,8 @@ function addItemRow(block) {
   row.className = "row";
   row.innerHTML =   // no currency sign: the page can't tell which currency the organiser uses
     '<input type="text" class="desc" maxlength="40">' +   // description on the left, amount on the right, as in the app
-    '<input type="number" inputmode="decimal" step="0.01" min="0" class="amt" placeholder="Amount">';
+    '<input type="number" inputmode="decimal" step="0.01" min="0" class="amt">';
+  row.querySelector(".amt").placeholder = t("6-F4");
   row.querySelector(".desc").placeholder = block.dataset.eg;
   const amt = row.querySelector(".amt");
   // Add or Replace appear once an amount or description is typed (Replace ticked first).
@@ -302,7 +312,7 @@ function makeCard(n) {
   card.className = "person";
   let html = '<div class="who"></div>';
   if (FOOD) html += itemsBlock("food", n);   // food first, then the Drinker tick, then drink items
-  if (DRINKS >= 1) html += '<label class="tick"><input type="checkbox" class="pdrink"> Had drinks?</label>';
+  if (DRINKS >= 1) html += '<label class="tick"><input type="checkbox" class="pdrink"> ' + esc(t("6-C10")) + '</label>';
   if (DRINKS === 2) html += '<div class="drinkBox" style="display:none">' + itemsBlock("drink", n) + '</div>';
   card.innerHTML = html;
   card.querySelectorAll(".items").forEach(block => addItemRow(block));   // the first empty line
@@ -322,17 +332,15 @@ function makeCard(n) {
 // Cards follow the names: each named person has a card headed with their name
 function sync() {
   const me = leaderName();
-  document.getElementById("meName").textContent = me ? me + " (you)" : "You";
+  document.getElementById("meName").textContent = me ? t("6-T26", { name: me }) : t("6-T16");
   entries.forEach(e => {
     const n = nameOf(e);
-    e.card.querySelector(".who").textContent = e.input ? n : (me ? me + " (you)" : "You");
+    e.card.querySelector(".who").textContent = e.input ? n : (me ? t("6-T26", { name: me }) : t("6-T16"));
     e.card.style.display = ASKS && othersAnswer() && (!e.input || (n && othersAnswer() === "yes")) ? "block" : "none";   // only payers fill in details
   });
-  // "your group invoice" and "my group report" only for a group payer; someone being paid for gets no invoice
-  document.querySelectorAll(".grp").forEach(s => s.style.display = isGroup() ? "inline" : "none");
-  // Payers are asked "As the payer, would you like…"; someone being paid for just "Would you like…"
-  document.querySelectorAll(".asPayer").forEach(s => s.style.display = isPayer() ? "inline" : "none");
-  document.querySelectorAll(".notPayer").forEach(s => s.style.display = isPayer() ? "none" : "inline");
+  // The report question and the QR code choice: "group report" only for a group payer, "As the payer" only for payers
+  document.getElementById("receiveQ").textContent = t(isGroup() ? "6-T10a" : isPayer() ? "6-T10b" : "6-T10c");
+  document.getElementById("byQrText").textContent = t(isGroup() ? "6-C6a" : "6-C6b");
   document.querySelectorAll(".pays").forEach(s => s.style.display = isPaidFor() ? "none" : "inline");
 }
 
@@ -342,7 +350,8 @@ function addNameRow() {
   const row = document.createElement("div");
   row.className = "nameRow";
   row.innerHTML = '<span class="num">' + num + '.</span>' +
-    '<input type="text" class="pname" maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="First name">';
+    '<input type="text" class="pname" maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false" ">';
+  row.querySelector("input").placeholder = t("6-T4");
   document.getElementById("names").appendChild(row);
   const entry = { input: row.querySelector("input"), card: makeCard(num) };
   entries.push(entry);
@@ -380,7 +389,7 @@ function setup() {
   if (FOOD || DRINKS === 2) {   // both paragraphs whenever special food or special drink items are asked for (drinks only if tracked)
     document.getElementById("instrFood").style.display = "block";
     const p = document.getElementById("instrDrink");
-    p.textContent = "Similarly, special drinks can either replace the average drinks bill, or be added to it, as seems fair.";
+    p.textContent = t("6-T27");
     if (DRINKS >= 1) p.style.display = "block";   // left out when drinks aren't tracked at all
   }
   history.replaceState(null, "", location.pathname);
@@ -417,7 +426,7 @@ function setup() {
     else document.getElementById("leaderBox").after(receive);   // straight after the question (the payer's name box shows only for No)
     show("checkNote", others === "yes");   // only payers enter group members
     show("detailsTitle", ASKS && others !== "");   // members don't fill in anyone's details
-    document.querySelector("#detailsTitle h2").textContent = others === "no" ? "Your details" : "Each person's details";
+    document.querySelector("#detailsTitle h2").textContent = others === "no" ? t("6-H4b") : t("6-H4a");
     document.getElementById("detailsHint").textContent = others === "no" ? HINT_ME : HINT_GROUP;
     document.querySelector("#instrFood .tickLead").textContent = others === "no" ? LEAD_ME : "";
     sync();
@@ -426,7 +435,7 @@ function setup() {
   // What each person's card asks, to match the approach
   // Only the "Had drinks?" tick is asked here; the paragraphs above the cards already explain special items
   // "Tick “Had drinks?” if appropriate." starts the food paragraph when it is shown; otherwise it stands on its own line
-  const TICK = DRINKS >= 1 ? "Tick “Had drinks?” if appropriate. " : "";
+  const TICK = DRINKS >= 1 ? t("6-T25") + " " : "";
   const foodShown = document.getElementById("instrFood").style.display === "block";
   // Group payers already see it in their instructions above, so only someone paying for themselves gets it here
   LEAD_ME = foodShown ? TICK : "";
@@ -451,12 +460,13 @@ function setup() {
     const parts = Array.from(document.querySelectorAll(".instr p"))
       .filter(p => p.offsetParent !== null).map(p => p.innerText);   // innerText leaves out the hidden drinker sentence
     const voices = s.getVoices();
-    const voice = voices.find(v => v.lang === "en-AU") || voices.find(v => v.lang.startsWith("en"));   // Australian first
+    const want = LANG === "es" ? "es-ES" : LANG === "fr" ? "fr-FR" : "en-AU";   // the page's language; Australian English first for English
+    const voice = voices.find(v => v.lang === want) || voices.find(v => v.lang.startsWith(LANG));
     if (!parts.length) return;   // nothing showing to read
     parts.forEach((text, i) => {
       const u = new SpeechSynthesisUtterance(text);
       if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-AU";
+      u.lang = voice ? voice.lang : want;
       u.rate = 0.95;
       if (i === parts.length - 1) u.onend = () => btn.textContent = "🔊";
       s.speak(u);
@@ -490,28 +500,30 @@ if (LOCKED) {
   checkClosed();
 }
 
+document.getElementById("privacyLink").href = "privacy.html?lang=" + LANG;
+
 document.getElementById("form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const btn = document.getElementById("send");
   const result = document.getElementById("result");
-  btn.disabled = true; btn.textContent = "Sending…";
+  btn.disabled = true; btn.textContent = t("6-B2b");
   try {
     const leader = leaderName();
     if (isOld(invite)) throw new Error(OLD);   // the page was left open after the QR code closed
-    if (!leader) throw new Error("Please enter your first name.");
-    if (!payerAnswer()) throw new Error("Please say whether you are paying.");
+    if (!leader) throw new Error(t("6-T22a"));
+    if (!payerAnswer()) throw new Error(t("6-T22b"));
     const payer = isPayer();
     const leaderOf = payer ? "" : document.getElementById("leader").value.trim();
-    if (!payer && !leaderOf) throw new Error("Please enter the first name of the person paying for you.");
+    if (!payer && !leaderOf) throw new Error(t("6-T22c"));
     const emailOn = document.getElementById("byEmail").checked;
     const smsOn = document.getElementById("bySms").checked;
     const email = emailOn ? document.getElementById("email").value.trim() : "";
     const mobile = smsOn ? document.getElementById("mobile").value.trim() : "";
-    if (emailOn && !email) throw new Error("Please enter your email address, or untick By email.");
-    if (smsOn && !mobile) throw new Error("Please enter your mobile number, or untick By SMS.");
+    if (emailOn && !email) throw new Error(t("6-T22d"));
+    if (smsOn && !mobile) throw new Error(t("6-T22e"));
     // Simple checks for typing slips, so the report isn't sent to an address that can't work
-    if (emailOn && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("That email address doesn't look complete. Please check it.");
-    if (smsOn && mobile.replace(/\D/g, "").length < 8) throw new Error("That mobile number doesn't look complete. Please check it.");
+    if (emailOn && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error(t("6-T22f"));
+    if (smsOn && mobile.replace(/\D/g, "").length < 8) throw new Error(t("6-T22m"));
     // Everyone named, the leader first
     const people = entries.filter(e => payer && nameOf(e) && (!e.input || othersAnswer() === "yes")).map(e => {   // just themselves when paying for no one else   // members send no one's details; their leader does
       const card = e.card;
@@ -532,7 +544,7 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
     const seenNames = new Set();
     for (const p of people) {
       const key = p.name.toLowerCase();
-      if (seenNames.has(key)) throw new Error("Two people have the same name (" + p.name + "). Please add a surname initial to one of them, eg " + p.name + " B.");
+      if (seenNames.has(key)) throw new Error(t("6-T22g", { name: p.name }));
       seenNames.add(key);
     }
     const details = {
@@ -543,7 +555,8 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
       group: leaderOf,    // blank for a group leader; otherwise the leader's group they belong to
       newGroup: "",
       drinks: people.length ? people[0].drinks : false,
-      people: people
+      people: people,
+      lang: LANG          // the language this page was shown in, so the app can send this group's report in it
     };
 
     // Locked with the organiser's padlock (a public key): only the organiser's phone holds the key that opens it
@@ -565,7 +578,7 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
     let res = null, lastError = "";
     for (const wait of [0, 2000, 5000]) {
       if (res) break;
-      if (wait) { btn.textContent = "Trying again…"; await new Promise(r => setTimeout(r, wait)); }
+      if (wait) { btn.textContent = t("6-T22h"); await new Promise(r => setTimeout(r, wait)); }
       try {
         res = await fetch(WORKER + "/send", {
           method: "POST",
@@ -574,28 +587,26 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
         });
       } catch (e) { lastError = e.message || "no connection"; }
     }
-    if (!res) throw new Error("Couldn't reach the organiser's server (" + lastError +
-      "). Please check this phone's internet connection. If a VPN is switched on, try turning it off, then tap Send to organiser again.");
+    if (!res) throw new Error(t("6-T22i", { error: lastError }));
     if (res.status === 410) { showOld(); return; }   // closed since the page opened
     if (!res.ok) {
       const info = await res.json().catch(() => ({}));
       throw new Error(res.status === 429
-        ? "No more people can provide details using this QR code. Please ask the organiser."
-        : "The server couldn't save your details (error " + res.status + (info.error ? ": " + info.error : "") +
-          "). Please tap Send to organiser again.");
+        ? t("6-T22j")
+        : t("6-T22k", { code: res.status + (info.error ? ": " + info.error : "") }));
     }
 
     document.getElementById("form").style.display = "none";
     result.className = "msg ok";
     result.textContent = payer && othersAnswer() === "yes"
-      ? "Done! Your group has been sent to the organiser, who will check it. You can close this page."
-      : "Done. Your details have been sent to the organiser, who will check them. You can close this page.";
+      ? t("6-T23a")
+      : t("6-T23b");
     result.style.display = "block";
   } catch (e) {
     result.className = "msg err";
-    result.textContent = e.message || "Something went wrong. Please tap “Send to organiser” again.";
+    result.textContent = e.message || t("6-T22l");
     result.style.display = "block";
-    btn.disabled = false; btn.textContent = "Send to organiser";
+    btn.disabled = false; btn.textContent = t("6-B2a");
   }
 });
 </script>
