@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bill Splitter report</title>
+<title data-i18n="7-T9">Bill Splitter report</title>
+<script src="i18n.js"></script>
 <style>
 body{margin:0;background:#1a1a1a;color:#f5ecd7;font-family:-apple-system,Helvetica,sans-serif}
 .card{max-width:640px;margin:24px auto;padding:24px;background:#262626;border-radius:14px}
@@ -14,28 +15,37 @@ label{display:block;text-align:center;font-weight:600}
 .pw::placeholder{color:#999;font-size:17px}
 .go{display:block;width:100%;max-width:300px;margin:0 auto 18px;padding:13px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:#ffd37e;color:#1a1a1a}
 .err{background:#5a1a12;color:#fff;border-radius:10px;padding:12px 14px;margin-bottom:18px;text-align:center}
-</style></head><body><div class="card">
+.langBar{max-width:640px;margin:12px auto 0;text-align:right;padding:0 12px}
+.langBar select{background:transparent;color:#aaa;border:1px solid #555;border-radius:8px;padding:4px 6px;font-size:14px}
+</style></head><body><div class="langBar"><select id="langMenu" aria-label="Language" data-i18n-aria="8-B1"></select></div><div class="card">
 <h1>Bill Splitter</h1>
 <div id="pinBox" style="display:none">
-<label>Please enter the password here.</label>
-<input id="pw" class="pw" type="password" maxlength="8" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password">
-<button type="button" id="pwGo" class="go">Open</button>
-<div class="err" id="pinErr" style="display:none">That password isn't right. Please check it with the organiser and try again.</div>
+<label data-i18n="7-T7">Please enter the password here.</label>
+<input id="pw" class="pw" type="password" maxlength="8" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password" data-i18n-ph="7-F1" data-i18n-aria="7-F1">
+<button type="button" id="pwGo" class="go" data-i18n="7-B1">Open</button>
+<div class="err" id="pinErr" style="display:none" data-i18n="7-T8">That password isn't right. Please check it with the organiser and try again.</div>
 </div>
-<div class="warn" id="w" style="display:none">To keep this report, take a screenshot now (press the side button and volume up together). For your privacy, it is not saved and will disappear if you refresh or leave this page.</div>
-<pre id="r">No report to show. For privacy, reports are not saved. If you need it again, please scan the QR code again.</pre>
-<p class="note">This report is contained in the QR code itself. Nothing is sent or stored online, and it is removed from your browser history straight away.</p>
+<div class="warn" id="w" style="display:none" data-i18n="7-T1">To keep this report, take a screenshot now (press the side button and volume up together). For your privacy, it is not saved and will disappear if you refresh or leave this page.</div>
+<pre id="r" data-i18n="7-T3">No report to show. For privacy, reports are not saved. If you need it again, please scan the QR code again.</pre>
+<p class="note" data-i18n="7-T2">This report is contained in the QR code itself. Nothing is sent or stored online, and it is removed from your browser history straight away.</p>
 </div><script>
+// The page's language: a choice made in the menu, then the report's language (lang in the link), then the phone's
+applyLanguage(startLanguage(["saved", "link", "phone"]), () => {
+  // reload in the new language, keeping the report (after the # sign, never sent to the internet)
+  if (KEPT) history.replaceState(null, "", location.pathname + location.search + "#" + KEPT);
+  location.reload();
+});
+var KEPT = "";
 function bytes(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';
  var b=atob(h),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
-function show(u){document.getElementById('r').textContent=new TextDecoder().decode(u);
+function show(u){var r=document.getElementById('r');delete r.dataset.i18n;r.textContent=new TextDecoder().decode(u);
  document.getElementById('w').style.display='block';}
 // A record locked with the organiser's password: the password is stretched into a key in the same way as the app
 async function unlock(h,pin){var u=bytes(h.slice(2));
  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u.slice(0,16),iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},key,u.slice(28)));}
-try{var h=location.hash.slice(1);
+try{var h=location.hash.slice(1);KEPT=h;
 if(h){
  history.replaceState(null,'',location.pathname);
  if(h.indexOf('P.')===0){
