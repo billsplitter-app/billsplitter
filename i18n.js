@@ -54,6 +54,8 @@ function applyLanguage(lang, onChange) {
 }
 
 // The words, by code (generated from the translation files; edit the translations there, not here)
+// English changed 19 Dec (es and fr still have the old meaning, to be retranslated): 6-C6a, 6-C6b, 7-T1, 8-T5, 8-T6.
+// New 19 Dec: 6-F7 ("First name", the name boxes for the other people on the sign-up page).
 const STR = {
   en: {
     "6-T28": "Join the bill – Bill Splitter",
@@ -80,8 +82,8 @@ const STR = {
     "6-T10c": "Would you like to receive your report by email or SMS (or both)?",
     "6-C4": "By email",
     "6-C5": "By SMS",
-    "6-C6a": "Neither, I wish to receive my group report via a QR code on the organiser's phone",
-    "6-C6b": "Neither, I wish to receive my report via a QR code on the organiser's phone",
+    "6-C6a": "No thanks, I'll scan my group report from the QR code on the organiser's phone",
+    "6-C6b": "No thanks, I'll scan my report from the QR code on the organiser's phone",
     "6-T12": "Your email address",
     "6-T13": "Your mobile number",
     "6-T14": "Enter the first names of each person you will be paying for.",
@@ -114,6 +116,7 @@ const STR = {
     "6-F3": "eg Cocktail",
     "6-F6a": "eg cocktail and the usual drinks",
     "6-F6b": "eg cola only – no beer",
+    "6-F7": "First name",
     "6-T21": "Please check your entries carefully before sending them to the organiser.",
     "6-B2a": "Send to organiser",
     "6-B2b": "Sending…",
@@ -139,7 +142,7 @@ const STR = {
     "7-F1": "Password",
     "7-B1": "Open",
     "7-T8": "That password isn't right. Please check it with the organiser and try again.",
-    "7-T1": "To keep this report, take a screenshot now (press the side button and volume up together). For your privacy, it is not saved and will disappear if you refresh or leave this page.",
+    "7-T1": "To keep this report, take a screenshot now (on most iPhones: side button and volume up together). For your privacy, it is not saved and will disappear if you refresh or leave this page.",
     "7-T3": "No report to show. For privacy, reports are not saved. If you need it again, please scan the QR code again.",
     "7-T2": "This report is contained in the QR code itself. Nothing is sent or stored online, and it is removed from your browser history straight away.",
     "8-T0": "Bill Splitter – Privacy Policy",
@@ -150,8 +153,8 @@ const STR = {
     "8-T3": "None. Bill Splitter has no accounts and no sign-in, and we do not use advertising, analytics or tracking of any kind. The only server involved briefly holds the details payers send, in encrypted form, which it cannot read (see \"Sending details with the QR code\" below).",
     "8-H3": "Information kept on your phone",
     "8-T4": "Names, mobile numbers, email addresses and amounts you type in stay on your phone, inside the app.",
-    "8-T5": "The organiser's name, mobile number and email address are saved in the app so they are available for next time. Everyone else's details are kept on your phone for 8 hours after the last change, so they aren't lost if the app closes, and are deleted when the app next opens after that. Reset removes them sooner.",
-    "8-T6": "\"Clear all personal details\" in the app removes all names, mobile numbers and email addresses, including the organiser's.",
+    "8-T5": "The organiser's name, mobile number and email address are saved in the app so they are available for next time. Everyone else's details are kept on your phone for 8 hours after the last change, so they aren't lost if the app closes, and are deleted when the app next opens after that. \"Reset\" and \"Clear\", at the bottom of the main screen, remove them sooner.",
+    "8-T6": "\"Clear\" in the app removes all names, mobile numbers and email addresses, including the organiser's.",
     "8-H4": "Contacts",
     "8-T7": "If you use \"Add from Contacts\", the app reads only the one contact you choose. It cannot see the rest of your contacts.",
     "8-H5": "SMS and email",
@@ -234,6 +237,7 @@ const STR = {
     "6-F3": "p. ej. Cóctel",
     "6-F6a": "p. ej. cóctel y las bebidas habituales",
     "6-F6b": "p. ej. solo cola, sin cerveza",
+    "6-F7": "Nombre de pila",
     "6-T21": "Revisa bien tus datos antes de enviarlos a quien organiza.",
     "6-B2a": "Enviar a quien organiza",
     "6-B2b": "Enviando…",
@@ -354,6 +358,7 @@ const STR = {
     "6-F3": "ex. : cocktail",
     "6-F6a": "ex. : cocktail et boissons habituelles",
     "6-F6b": "ex. : cola seulement, pas de bière",
+    "6-F7": "Prénom",
     "6-T21": "Veuillez vérifier attentivement vos informations avant de les envoyer à la personne qui organise.",
     "6-B2a": "Envoyer à la personne qui organise",
     "6-B2b": "Envoi en cours…",

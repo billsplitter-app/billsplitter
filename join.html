@@ -351,7 +351,7 @@ function addNameRow() {
   row.className = "nameRow";
   row.innerHTML = '<span class="num">' + num + '.</span>' +
     '<input type="text" class="pname" maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false" ">';
-  row.querySelector("input").placeholder = t("6-T4");
+  row.querySelector("input").placeholder = t("6-F7");   // "First name": these boxes are for the other people (6-T4 "Your first name" is the payer's own box)
   document.getElementById("names").appendChild(row);
   const entry = { input: row.querySelector("input"), card: makeCard(num) };
   entries.push(entry);
@@ -386,11 +386,12 @@ function setup() {
   ASKS = FOOD || DRINKS >= 1;
   // Instructions that match the approach: the drinker sentence, then the food and drink paragraphs
   if (DRINKS >= 1) document.getElementById("instrTick").style.display = "inline";
-  if (FOOD || DRINKS === 2) {   // both paragraphs whenever special food or special drink items are asked for (drinks only if tracked)
-    document.getElementById("instrFood").style.display = "block";
+  // Each paragraph only for its own Detailed choice: invite.f is true for Detailed food, invite.d is 2 for Detailed drinks
+  if (FOOD) document.getElementById("instrFood").style.display = "block";   // special food items are asked for
+  if (DRINKS === 2) {   // special drink items are asked for
     const p = document.getElementById("instrDrink");
     p.textContent = t("6-T27");
-    if (DRINKS >= 1) p.style.display = "block";   // left out when drinks aren't tracked at all
+    p.style.display = "block";
   }
   history.replaceState(null, "", location.pathname);
   // The email and mobile boxes appear only when that way of receiving the report is ticked
