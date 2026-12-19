@@ -176,7 +176,8 @@ const STR = {
     "8-T17": "If the way the app handles information changes, this page will be updated and the date at the top changed.",
     "8-H12": "Contact and support",
     "8-T18": "For help with the app, feedback or privacy questions, please email",
-    "8-B1": "Language"
+    "8-B1": "Language",
+    "6-T29": "Special drinks can either replace the average drinks bill, or be added to it, as seems fair."
   },
   es: {
     "6-T28": "Únete al reparto de la cuenta – Bill Splitter",
@@ -297,7 +298,8 @@ const STR = {
     "8-T17": "Si cambia la forma en que la app trata la información, se actualizará esta página y se cambiará la fecha de arriba.",
     "8-H12": "Contacto y asistencia",
     "8-T18": "Para recibir ayuda con la app, enviar comentarios o hacer consultas sobre privacidad, escribe a",
-    "8-B1": "Idioma"
+    "8-B1": "Idioma",
+    "6-T29": "Las bebidas extra o propias pueden sustituir a una parte igual de la cuenta de bebidas o sumarse a ella, según parezca justo."
   },
   fr: {
     "6-T28": "Rejoindre l'addition – Bill Splitter",
@@ -418,6 +420,7 @@ const STR = {
     "8-T17": "Si la manière dont l'application traite les informations change, cette page sera mise à jour et la date en haut sera modifiée.",
     "8-H12": "Contact et assistance",
     "8-T18": "Pour obtenir de l'aide sur l'application, donner votre avis ou poser des questions sur la vie privée, veuillez écrire à",
-    "8-B1": "Langue"
+    "8-B1": "Langue",
+    "6-T29": "Les boissons supplémentaires ou personnelles peuvent soit remplacer une part égale de l'addition des boissons, soit s'y ajouter, selon ce qui paraît juste."
   },
 };

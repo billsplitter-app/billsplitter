@@ -390,7 +390,7 @@ function setup() {
   if (FOOD) document.getElementById("instrFood").style.display = "block";   // special food items are asked for
   if (DRINKS === 2) {   // special drink items are asked for
     const p = document.getElementById("instrDrink");
-    p.textContent = t("6-T27");
+    p.textContent = t(FOOD ? "6-T27" : "6-T29");   // "Similarly, …" only when the food paragraph is above it
     p.style.display = "block";
   }
   history.replaceState(null, "", location.pathname);
