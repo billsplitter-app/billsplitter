@@ -133,7 +133,7 @@ const STR = {
     "6-T22j": "No more people can provide details using this QR code. Please ask the organiser.",
     "6-T22k": "The server couldn't save your details (error {code}). Please tap Send to organiser again.",
     "6-T22l": "Something went wrong. Please tap “Send to organiser” again.",
-    "6-T23a": "Done! Your group has been sent to the organiser, who will check it. You can close this page.",
+    "6-T23a": "Done! Your group's details have been sent to the organiser, who will check them. You can close this page.",
     "6-T23b": "Done. Your details have been sent to the organiser, who will check them. You can close this page.",
     "6-T24": "Your details are encrypted so only the organiser's app can read them.",
     "6-B3": "Privacy Policy",
