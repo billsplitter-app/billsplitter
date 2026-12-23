@@ -33,8 +33,9 @@
   .itemsTitle { font-weight:600; }
   .row { display:flex; gap:8px; align-items:center; margin-top:10px; }
   .row .dollar { color:#c9b48a; }
-  .row .amt { flex:1 1 0; min-width:0; }   /* equal halves: description left, amount right */
-  .row .desc { flex:1 1 0; min-width:0; }
+  .row { flex-wrap:wrap; }
+  .row .desc { flex:1 1 100%; min-width:0; }   /* the description has the whole line, so the grey examples fit in every language */
+  .row .amt { flex:0 0 calc(50% - 4px); min-width:0; }   /* the amount on a new line under it, half the width */
   .row .desc::placeholder { font-size:14px; }   /* room for "eg entrée, no main" */
   .choice .tick { margin-top:10px; font-size:15px; }
   .msg { margin-top:22px; padding:14px; border-radius:10px; text-align:center; }
@@ -279,7 +280,7 @@ function addItemRow(block) {
   const row = document.createElement("div");
   row.className = "row";
   row.innerHTML =   // no currency sign: the page can't tell which currency the organiser uses
-    '<input type="text" class="desc" maxlength="40">' +   // description on the left, amount on the right, as in the app
+    '<input type="text" class="desc" maxlength="40">' +   // description on its own line, amount under it, as in the app
     '<input type="number" inputmode="decimal" step="0.01" min="0" class="amt">';
   row.querySelector(".amt").placeholder = t("6-F4");
   row.querySelector(".desc").placeholder = block.dataset.eg;
