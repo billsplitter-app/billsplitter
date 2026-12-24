@@ -24,9 +24,22 @@ function startLanguage(order) {
   return "en";
 }
 
+// Australian and New Zealand English say "entrée" for a first course, as in the app. Other English keeps "starter"
+// (in the US "entrée" is the main course). The phone's first English setting decides.
+const AU_NZ = (() => {
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  const english = Array.from(list, String).find(l => /^en\b/i.test(l)) || "";
+  return /^en-(AU|NZ)\b/i.test(english);
+})();
+const STR_AU_NZ = {
+  "6-T17": "Enter the cost and description of any special food and whether it should be added to the average food bill or replace it. Eg, if someone was the only person having a dessert, the cost should be added to the average food bill. If they had an entrée in place of a main, the amount should replace the average food bill.",
+  "6-F5a": "eg entrée and main",
+  "6-F5b": "eg entrée, no main",
+};
+
 // The text for a code in the page's language (English if a line is missing), with {name}-style blanks filled in
 function t(code, vars) {
-  let s = (STR[I18N_LANG] && STR[I18N_LANG][code]) || STR.en[code] || code;
+  let s = (I18N_LANG === "en" && AU_NZ && STR_AU_NZ[code]) || (STR[I18N_LANG] && STR[I18N_LANG][code]) || STR.en[code] || code;
   if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
   return s;
 }
