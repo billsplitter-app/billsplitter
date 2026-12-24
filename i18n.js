@@ -179,7 +179,7 @@ const STR = {
     "8-H8": "Payments",
     "8-T12": "Any purchase is handled by Apple through the App Store. Bill Splitter never sees your card or bank details.",
     "8-H9": "Things to be aware of",
-    "8-T13": "Anyone who can see or photograph a QR code can read that group's names and amounts, so only show it to the people it is for. Using a password helps provide additional security.",
+    "8-T13": "Anyone who can see or photograph a QR code can read that group's names and amounts, so only show it to the people it is for. Using a password improves security.",
     "8-T14": "An SMS or email stays on the receiving phone, and the person who gets it can forward it.",
     "8-T15": "A screenshot of a report stays on that phone until it is deleted.",
     "8-H10": "Children",
