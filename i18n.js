@@ -162,7 +162,7 @@ const STR = {
     "8-T1": "Last updated {date}",
     "8-T2": "Bill Splitter helps a group split a restaurant bill. It is designed to keep your information on your own phone. This page explains what the app does with information and what to be aware of.",
     "8-H2": "Information we collect",
-    "8-T3": "None. Bill Splitter has no accounts and no sign-in, and we do not use advertising, analytics or tracking of any kind. The only server involved briefly holds the details payers send, in encrypted form, which it cannot read (see \"Sending details with the QR code\" below).",
+    "8-T3": "None. Bill Splitter has no accounts to sign in to, and we do not use advertising, analytics or tracking of any kind. The only server involved briefly holds the details payers send, in encrypted form, which it cannot read (see \"Sending details with the QR code\" below).",
     "8-H3": "Information kept on your phone",
     "8-T4": "Names, mobile numbers, email addresses and amounts you type in stay on your phone, inside the app.",
     "8-T5": "The organiser's name, mobile number and email address are saved in the app so they are available for next time. Everyone else's details are kept on your phone for 8 hours after the last change, so they aren't lost if the app closes, and are deleted when the app next opens after that. \"Reset\" and \"Clear\", at the bottom of the main screen, remove them sooner.",
