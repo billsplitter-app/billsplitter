@@ -53,6 +53,11 @@
     border-radius:10px; border:1px solid #8a6d35; background:#fffbe8; color:#222; }
   .pw::placeholder { color:#999; font-size:17px; }
   .langBar { text-align:right; }
+  /* The privacy policy, on top of this page */
+  #policy { position:fixed; inset:0; z-index:10; display:none; flex-direction:column; background:#1a1a1a; }
+  #policy.open { display:flex; }
+  #policy iframe { flex:1; width:100%; border:none; }
+  button#policyBack { width:auto; align-self:flex-start; margin:0; padding:14px 20px; font-size:17px; background:transparent; color:#ffd37e; border-radius:0; }
   .langBar select { background:transparent; color:#c9b48a; border:1px solid #5c4724; border-radius:8px; padding:4px 6px; font-size:14px; }
 </style>
 </head>
@@ -150,6 +155,10 @@
     <span data-i18n="6-T24">Your details are encrypted so only the organiser's app can read them.</span>
     <a href="privacy.html" id="privacyLink" data-i18n="6-B3">Privacy Policy</a>
   </div>
+</div>
+
+<div id="policy" role="dialog" aria-modal="true" aria-labelledby="privacyLink">
+  <button type="button" id="policyBack">‹ <span data-i18n="6-B5">Back</span></button>
 </div>
 
 <script>
@@ -502,7 +511,31 @@ if (LOCKED) {
   checkClosed();
 }
 
-document.getElementById("privacyLink").href = "privacy.html?lang=" + LANG;
+// The privacy policy opens on top of this page, so Back (the button here, or the browser's own) returns to the same
+// place with everything typed still there. Leaving this page would lose the invite, which is no longer in the address.
+{
+  const link = document.getElementById("privacyLink"), policy = document.getElementById("policy");
+  link.href = "privacy.html?lang=" + LANG;
+  link.addEventListener("click", ev => {
+    ev.preventDefault();
+    const page = document.createElement("iframe");
+    page.src = link.href;
+    page.title = link.textContent;
+    policy.appendChild(page);
+    policy.classList.add("open");
+    document.body.style.overflow = "hidden";   // the form behind stays where it was
+    history.pushState({ policy: true }, "");
+    document.getElementById("policyBack").focus();
+  });
+  document.getElementById("policyBack").addEventListener("click", () => history.back());
+  addEventListener("popstate", () => {
+    if (!policy.classList.contains("open")) return;
+    policy.classList.remove("open");
+    policy.querySelector("iframe").remove();
+    document.body.style.overflow = "";
+    link.focus({ preventScroll: true });
+  });
+}
 
 document.getElementById("form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
