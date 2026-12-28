@@ -332,7 +332,7 @@ const STR = {
     "6-T7": "Est-ce que vous payez ?",
     "6-C1": "Oui, je paie uniquement pour moi",
     "6-C2": "Oui, je paie pour moi et pour d'autres",
-    "6-C3": "Non, une autre personne paie pour moi",
+    "6-C3": "Non, quelqu'un paie pour moi",
     "6-T8": "Quel est le prénom de la personne qui paie pour vous ?",
     "6-T9": "Vérifiez bien le prénom de la personne qui paie pour vous. Il doit être écrit exactement comme elle l'a saisi (les majuscules n'ont pas d'importance), sinon vous ne ferez pas partie de son groupe.",
     "6-T10a": "Comme c'est vous qui payez, souhaitez-vous recevoir le récapitulatif de votre groupe par e-mail ou par SMS (ou les deux) ?",
