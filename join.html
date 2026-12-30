@@ -93,8 +93,6 @@
 
     <label for="name" data-i18n="6-T4">Your first name</label>
     <input id="name" name="name" type="text" autocomplete="given-name" autocorrect="off" spellcheck="false" autocapitalize="words" required maxlength="60">
-    <div id="nameHint" class="hint" style="margin-top:8px; display:none" data-i18n="6-T5">If your first name is the same as another payer’s, please add the initial of your surname.</div>
-    <div id="memberHint" class="hint" style="margin-top:8px; display:none" data-i18n="6-T6">If someone else in your group has the same first name as you, please add the initial of your surname.</div>
 
     <label data-i18n="6-T7">Are you paying?</label>   <!-- one question: paying for themselves only, for a group, or paid for by someone else -->
     <label class="tick"><input type="radio" name="payer" value="self"> <span data-i18n="6-C1">Yes, I'm paying for myself only</span></label>
@@ -427,8 +425,6 @@ function setup() {
     const others = othersAnswer();
     const show = (id, on) => document.getElementById(id).style.display = on ? "block" : "none";
     show("leaderBox", paid);
-    show("nameHint", isPayer());   // the unique-name note matters only to payers
-    show("memberHint", paid);      // and its own version for someone being paid for
     show("payBox", others === "yes");
     const receive = document.getElementById("receiveBox");
     show("receiveBox", paid || others !== "");
@@ -537,6 +533,38 @@ if (LOCKED) {
   });
 }
 
+// People in one group with the same name are numbered, so the organiser can tell them apart: Mary 1, Mary 2.
+// The payer (first in the list) keeps their plain name, so someone in the group called the same becomes "John 2".
+function numberSameNames(people) {
+  const same = p => p.name.trim().toLowerCase();
+  const taken = new Set(people.map(same)), count = {};
+  people.forEach(p => count[same(p)] = (count[same(p)] || 0) + 1);
+  const next = {};
+  people.forEach((p, i) => {
+    const key = same(p);
+    if (count[key] < 2) return;
+    if (i === 0) { next[key] = 2; return; }
+    let n = next[key] || 1;
+    while (taken.has(key + " " + n)) n++;   // a number already typed by hand
+    next[key] = n + 1;
+    p.name = p.name.trim() + " " + n;
+  });
+}
+
+// A random number kept on this phone for this bill only (a new QR code gets a new one). It goes to the organiser's
+// app inside the encrypted details. If the browser doesn't allow storage, it lasts until the page is closed.
+let senderNow = "";
+function senderNumber() {
+  if (senderNow) return senderNow;
+  try {
+    const kept = JSON.parse(localStorage.getItem("bsSender") || "{}");
+    if (kept.bill === invite.i && kept.number) return senderNow = kept.number;
+  } catch (e) {}
+  senderNow = toB64url(crypto.getRandomValues(new Uint8Array(12)));
+  try { localStorage.setItem("bsSender", JSON.stringify({ bill: invite.i, number: senderNow })); } catch (e) {}
+  return senderNow;
+}
+
 document.getElementById("form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const btn = document.getElementById("send");
@@ -575,13 +603,7 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
         drinkReplace: drinks && replaces(card, "drink")
       };
     });
-    // Two people with the same name in one group can't be told apart by the organiser
-    const seenNames = new Set();
-    for (const p of people) {
-      const key = p.name.toLowerCase();
-      if (seenNames.has(key)) throw new Error(t("6-T22g", { name: p.name }));
-      seenNames.add(key);
-    }
+    numberSameNames(people);   // two people called Mary become Mary 1 and Mary 2
     const details = {
       name: leader,
       mobile: mobile,
@@ -591,7 +613,8 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
       newGroup: "",
       drinks: people.length ? people[0].drinks : false,
       people: people,
-      lang: LANG          // the language this page was shown in, so the app can send this group's report in it
+      lang: LANG,         // the language this page was shown in, so the app can send this group's report in it
+      sender: senderNumber()   // the same each time this phone sends for this bill, so the app can tell two payers called John apart
     };
 
     // Locked with the organiser's padlock (a public key): only the organiser's phone holds the key that opens it
