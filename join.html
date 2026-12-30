@@ -581,17 +581,19 @@ function numberSameNames(people) {
   });
 }
 
-// A random number kept on this phone for this bill only (a new QR code gets a new one). It goes to the organiser's
+// A random number kept on this phone for this bill only (invite.b; a QR code renewed after an hour is still the same bill,
+// and older apps send no bill, so the QR code's own number is used). It goes to the organiser's
 // app inside the encrypted details. If the browser doesn't allow storage, it lasts until the page is closed.
 let senderNow = "";
 function senderNumber() {
   if (senderNow) return senderNow;
+  const bill = invite.b || invite.i;
   try {
     const kept = JSON.parse(localStorage.getItem("bsSender") || "{}");
-    if (kept.bill === invite.i && kept.number) return senderNow = kept.number;
+    if (kept.bill === bill && kept.number) return senderNow = kept.number;
   } catch (e) {}
   senderNow = toB64url(crypto.getRandomValues(new Uint8Array(12)));
-  try { localStorage.setItem("bsSender", JSON.stringify({ bill: invite.i, number: senderNow })); } catch (e) {}
+  try { localStorage.setItem("bsSender", JSON.stringify({ bill: bill, number: senderNow })); } catch (e) {}
   return senderNow;
 }
 
