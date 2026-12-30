@@ -156,6 +156,7 @@
   </form>
 
   <div id="result" class="msg" style="display:none"></div>
+  <button type="button" id="change" style="display:none" data-i18n="6-B6">Change my details</button>   <!-- a payer's last screen: the filled-in form comes back -->
 
   <div class="note">
     <span data-i18n="6-T24">Your details are encrypted so only the organiser's app can read them.</span>
@@ -594,6 +595,18 @@ function senderNumber() {
   return senderNow;
 }
 
+// A payer who sent their details and then tapped "Change my details": the name they sent. It goes with the new details, so the
+// app corrects the same group, even when the name itself was wrong. Not kept on the phone: gone when the page is closed.
+let sentAs = "";
+document.getElementById("change").addEventListener("click", () => {
+  document.getElementById("change").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("form").style.display = "block";
+  const btn = document.getElementById("send");
+  btn.disabled = false; btn.textContent = t("6-B2a");
+  window.scrollTo(0, 0);
+});
+
 // "Nobody in your group is ticked as having drinks. Is that right?" True for "Yes, send", false for "Go back" (or Esc)
 function askNoDrinks(group) {
   const box = document.getElementById("ask"), send = document.getElementById("askSend"), back = document.getElementById("askBack");
@@ -674,6 +687,7 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
       drinks: people.length ? people[0].drinks : false,
       people: people,
       lang: LANG,         // the language this page was shown in, so the app can send this group's report in it
+      was: sentAs,        // only after "Change my details": the name sent before
       sender: senderNumber()   // the same each time this phone sends for this bill, so the app can tell two payers called John apart
     };
 
@@ -716,10 +730,11 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
 
     document.getElementById("form").style.display = "none";
     result.className = "msg ok";
-    result.textContent = payer && othersAnswer() === "yes"
-      ? t("6-T23a")
-      : t("6-T23b");
+    result.textContent = !payer ? t("6-T23b") : othersAnswer() === "yes" ? t("6-T23a") : t("6-T23c");
     result.style.display = "block";
+    sentAs = payer ? leader : "";
+    document.getElementById("change").style.display = payer ? "block" : "none";
+    window.scrollTo(0, 0);
   } catch (e) {
     result.className = "msg err";
     result.textContent = e.message || t("6-T22l");
