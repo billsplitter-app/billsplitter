@@ -36,6 +36,7 @@
   .row { flex-wrap:wrap; }
   .row .desc { flex:1 1 100%; min-width:0; }   /* the description has the whole line, so the grey examples fit in every language */
   .row .amt { flex:0 0 calc(50% - 4px); min-width:0; }   /* the amount on a new line under it, half the width */
+  .row .amt.missing { outline:3px solid #ff6a50; }
   .row .desc::placeholder { font-size:14px; }   /* room for "eg entrée, no main" */
   .choice .tick { margin-top:10px; font-size:15px; }
   .msg { margin-top:22px; padding:14px; border-radius:10px; text-align:center; }
@@ -394,6 +395,18 @@ function itemsOf(card, kind) {
     n: r.querySelector(".desc").value.trim()
   })).filter(x => x.a > 0);
 }
+// The first line with a description but no price: its box gets a red edge until something is typed. "" when every line has a price.
+function missingPrice(card, kind) {
+  for (const r of card.querySelectorAll(".items." + kind + " .row")) {
+    const amt = r.querySelector(".amt"), words = r.querySelector(".desc").value.trim();
+    if (words && !(parseFloat(amt.value) > 0)) {
+      amt.classList.add("missing");
+      r.addEventListener("input", () => amt.classList.remove("missing"), { once: true });
+      return words;
+    }
+  }
+  return "";
+}
 function addsTo(card, kind) {
   const r = card.querySelector('.items.' + kind + ' input[value="add"]');
   return !!(r && r.checked);
@@ -625,6 +638,8 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
       const card = e.card;
       const tick = card.querySelector(".pdrink");
       const drinks = !!(tick && tick.checked);
+      const unpriced = missingPrice(card, "food") || (drinks && missingPrice(card, "drink"));
+      if (unpriced) throw new Error(t("6-T22n", { item: unpriced }));
       return {
         name: nameOf(e),
         drinks: drinks,
