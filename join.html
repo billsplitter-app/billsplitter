@@ -58,6 +58,13 @@
   #policy.open { display:flex; }
   #policy iframe { flex:1; width:100%; border:none; }
   button#policyBack { width:auto; align-self:flex-start; margin:0; padding:14px 20px; font-size:17px; background:transparent; color:#ffd37e; border-radius:0; }
+  /* A question before the details are sent */
+  #ask { position:fixed; inset:0; z-index:9; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.65); }
+  #ask.open { display:flex; }
+  #ask > div { width:100%; max-width:360px; padding:22px; border:1px solid #8a6d35; border-radius:16px; background:#241b14; text-align:center; }
+  #ask p { margin:0; text-wrap:balance; font-size:17px; line-height:1.45; }
+  #ask .two { display:flex; gap:10px; margin-top:20px; }
+  #ask button { flex:1; width:auto; margin:0; padding:13px 8px; font-size:16px; }
   .langBar select { background:transparent; color:#c9b48a; border:1px solid #5c4724; border-radius:8px; padding:4px 6px; font-size:14px; }
 </style>
 </head>
@@ -155,6 +162,15 @@
   </div>
 </div>
 
+<div id="ask" role="alertdialog" aria-modal="true" aria-labelledby="askText">
+  <div>
+    <p id="askText"></p>
+    <div class="two">
+      <button type="button" id="askBack" class="ghost" data-i18n="6-P1-B2">Go back</button>
+      <button type="button" id="askSend" data-i18n="6-P1-B1">Yes, send</button>
+    </div>
+  </div>
+</div>
 <div id="policy" role="dialog" aria-modal="true" aria-labelledby="privacyLink">
   <button type="button" id="policyBack">‹ <span data-i18n="6-B5">Back</span></button>
 </div>
@@ -565,6 +581,23 @@ function senderNumber() {
   return senderNow;
 }
 
+// "Nobody in your group is ticked as having drinks. Is that right?" True for "Yes, send", false for "Go back" (or Esc)
+function askNoDrinks(group) {
+  const box = document.getElementById("ask"), send = document.getElementById("askSend"), back = document.getElementById("askBack");
+  document.getElementById("askText").textContent = t(group ? "6-P1-T1a" : "6-P1-T1b");
+  box.classList.add("open");
+  back.focus();
+  return new Promise(done => {
+    const close = yes => { box.classList.remove("open"); box.onkeydown = send.onclick = back.onclick = null; done(yes); };
+    send.onclick = () => close(true);
+    back.onclick = () => close(false);
+    box.onkeydown = ev => {
+      if (ev.key === "Escape") close(false);
+      if (ev.key === "Tab") { ev.preventDefault(); (document.activeElement === back ? send : back).focus(); }   // stays in the question
+    };
+  });
+}
+
 document.getElementById("form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const btn = document.getElementById("send");
@@ -603,6 +636,18 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
         drinkReplace: drinks && replaces(card, "drink")
       };
     });
+    // The bill has drinks, but nobody in this group is ticked: asked before anything is sent
+    if (DRINKS >= 1 && people.length && !people.some(p => p.drinks)) {
+      result.style.display = "none";
+      btn.textContent = t("6-B2a");   // nothing is being sent while the question is open
+      if (!await askNoDrinks(people.length > 1)) {
+        btn.disabled = false;
+        const tick = document.querySelector(".pdrink");
+        if (tick) { tick.scrollIntoView({ block: "center" }); tick.focus(); }
+        return;
+      }
+      btn.textContent = t("6-B2b");
+    }
     numberSameNames(people);   // two people called Mary become Mary 1 and Mary 2
     const details = {
       name: leader,
