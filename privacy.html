@@ -37,7 +37,7 @@ a{color:#ffd37e}
 <p data-i18n="8-T8">Payment reports are sent from your own Messages or Mail app, like any message you send. You see the message and tap Send yourself. Bill Splitter does not send or keep copies.</p>
 
 <h2 data-i18n="8-H6">Sending details with the QR code</h2>
-<p data-i18n="8-T9">Payers can add their group by scanning the organiser's QR code. Their details are encrypted on their own phone before they are sent, so only the organiser's app can read them. The invite server, run on Cloudflare, cannot read them, and the encrypted copy is deleted automatically within 1 hour. Giving a mobile number or email address is optional: anyone who would rather not can scan their results from a QR code on the organiser's phone instead.</p>
+<p data-i18n="8-T9">Payers can add their group by scanning the organiser's QR code. Their details are encrypted on their own phone before they are sent, so only the organiser's app can read them. The invite server, run on Cloudflare, cannot read them, and the encrypted copy is deleted automatically within 1 hour. The sign-up page also keeps a random number on the payer's phone, so that details sent twice aren't counted twice. The number is new for each bill and says nothing about who they are. Giving a mobile number or email address is optional: anyone who would rather not can scan their results from a QR code on the organiser's phone instead.</p>
 
 <h2 data-i18n="8-H7">QR codes</h2>
 <p data-i18n="8-T10">Each group's QR code carries its payment report inside the code itself. When it is scanned, a simple web page shows the report on the scanning phone only. The report sits after the # sign in the link, which phones never send over the internet, so it is never sent to or stored on any server. The page also removes it from the browser history straight away.</p>
@@ -67,7 +67,7 @@ a{color:#ffd37e}
 const LANG = startLanguage(["saved", "link", "phone"]);
 applyLanguage(LANG, () => location.reload());
 document.addEventListener("DOMContentLoaded", () => {
-  const date = new Date(2026, 11, 24).toLocaleDateString(LANG === "en" ? "en-AU" : LANG, { day: "numeric", month: "long", year: "numeric" });
+  const date = new Date(2026, 11, 30).toLocaleDateString(LANG === "en" ? "en-AU" : LANG, { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("updated").textContent = t("8-T1", { date: date });
 });
 </script>
