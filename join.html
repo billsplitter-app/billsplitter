@@ -89,7 +89,7 @@
     This QR code no longer works. It may be more than an hour old, or the organiser may have made a change in the app. Please scan the QR code on the organiser's phone again.
   </div>
 
-  <form id="form" style="display:none" autocomplete="on">
+  <form id="form" style="display:none" autocomplete="on" novalidate>
     <!-- Instructions for everyone; the group leader's own instructions are under Who you are paying for -->
     <div class="instr">
       <div class="instrHead">
@@ -641,6 +641,10 @@ function askNoDrinks(group) {
 
 document.getElementById("form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
+  // The browser's own check, only for boxes that are showing (the form has novalidate). A wrong entry left in a box
+  // since hidden, eg an email address after "By email" is unticked, used to stop the sending without a word. Hidden boxes aren't sent.
+  const wrong = [...ev.target.elements].find(el => el.willValidate && el.getClientRects().length && !el.validity.valid);
+  if (wrong) { wrong.reportValidity(); return; }
   const btn = document.getElementById("send");
   const result = document.getElementById("result");
   btn.disabled = true; btn.textContent = t("6-B2b");
