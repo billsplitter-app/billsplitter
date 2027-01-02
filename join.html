@@ -216,6 +216,19 @@ function showOld() {
   document.getElementById("result").style.display = "none";
   document.getElementById("old").style.display = "block";
 }
+// A request that gives up after a while instead of waiting for ever on a weak signal
+async function fetchFor(ms, url, options) {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), ms);
+  try { return await fetch(url, { ...options, signal: stop.signal }); } finally { clearTimeout(timer); }
+}
+// Whether these locked details are on the server already, although its answer never came back
+async function hasArrived(sealedBox) {
+  try {
+    const res = await fetchFor(6000, WORKER + "/collect?id=" + encodeURIComponent(invite.i), { cache: "no-store" });
+    return ((await res.json()).boxes || []).some(b => b.box === sealedBox);
+  } catch (e) { return false; }
+}
 async function checkClosed() {
   try {
     const res = await fetch(WORKER + "/status?id=" + encodeURIComponent(invite.i), { cache: "no-store" });
@@ -710,22 +723,32 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
     const box = new Uint8Array(myPublic.length + iv.length + sealed.length);
     box.set(myPublic); box.set(iv, myPublic.length); box.set(sealed, myPublic.length + iv.length);
 
-    // Sends the locked details, trying again after 2 and 5 seconds if the connection drops
-    let res = null, lastError = "";
-    for (const wait of [0, 2000, 5000]) {
-      if (res) break;
-      if (wait) { btn.textContent = t("6-T22h"); await new Promise(r => setTimeout(r, wait)); }
+    // Sends the locked details, and keeps trying for about 30 seconds if the connection drops (weak signals are common
+    // in restaurants). Sometimes the details arrive and only the server's answer is lost: so after a failure the page
+    // asks the server whether they are there already, before sending them again or saying that it didn't work.
+    const sealedBox = toB64url(box);
+    const giveUp = Date.now() + 30000;
+    let res = null, arrived = false, lastError = "";
+    for (const wait of [0, 1000, 2000, 4000, 6000, 8000, 8000]) {
+      if (wait) {
+        if (Date.now() + wait > giveUp) break;
+        btn.textContent = t("6-T22h");
+        await new Promise(r => setTimeout(r, wait));
+        if (await hasArrived(sealedBox)) { arrived = true; break; }
+      }
       try {
-        res = await fetch(WORKER + "/send", {
+        res = await fetchFor(10000, WORKER + "/send", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: invite.i, box: toB64url(box) })
+          body: JSON.stringify({ id: invite.i, box: sealedBox })
         });
+        break;
       } catch (e) { lastError = e.message || "no connection"; }
     }
-    if (!res) throw new Error(t("6-T22i", { error: lastError }));
-    if (res.status === 410) { showOld(); return; }   // closed since the page opened
-    if (!res.ok) {
+    if (!res && !arrived) arrived = await hasArrived(sealedBox);
+    if (!res && !arrived) throw new Error(t("6-T22i", { error: lastError }));
+    if (res && res.status === 410) { showOld(); return; }   // closed since the page opened
+    if (res && !res.ok) {
       const info = await res.json().catch(() => ({}));
       throw new Error(res.status === 429
         ? t("6-T22j")
