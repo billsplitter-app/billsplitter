@@ -86,7 +86,7 @@
   </div>
 
   <div id="old" class="msg err" style="display:none" data-i18n="6-T2c">
-    This QR code has expired. Please ask the organiser to show the new one.
+    This QR code no longer works. It may be more than an hour old, or the organiser may have made a change in the app. Please scan the QR code on the organiser's phone again.
   </div>
 
   <form id="form" style="display:none" autocomplete="on">
@@ -689,6 +689,8 @@ document.getElementById("form").addEventListener("submit", async (ev) => {
       drinks: people.length ? people[0].drinks : false,
       people: people,
       lang: LANG,         // the language this page was shown in, so the app can send this group's report in it
+      askedFood: FOOD,      // what this page asked about, so the app can say so if the organiser has since chosen more detail
+      askedDrinks: DRINKS,
       was: sentAs,        // only after "Change my details": the name sent before
       sender: senderNumber()   // the same each time this phone sends for this bill, so the app can tell two payers called John apart
     };
